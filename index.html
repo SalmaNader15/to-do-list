@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <div class="d-flex justify-content-end  "  >
+        <img src="night.gif" alt="" class="image1">
+        <img src="morning.gif" alt="" class="image2 mt-2 d-none">
+        <button class="btn btn-light p-2 rounded-3 m-2 change border border-primary border-3">change mood</button>
+        
+    </div>
+    <div class="text-center my-5">
+        <div class="container ">
+        <div class="d-flex justify-content-center gap-4">
+            <h1>To Do List</h1>
+            <img src="to-do-list.gif" alt="" class="image3">
+        </div>
+        <input type="text"class="text d-block w-100 my-3 rounded-3 p-2 border border-primary border-3" placeholder="Enter Your Task">
+        <button type="button" class="add btn btn-primary px-4">ADD</button>
+        
+        </div>
+    </div>
+    
+    <div class="container  my-5 p-0 ">
+        <div class="table-responsive border border-primary border-3 rounded-3">
+            <table class="table align-middle mb-0 ">
+                <thead >
+                    <tr>
+                        <th scope="col" class="colum" >Your Task</th>
+                        <th scope="col" class="smallColum text-center"  >Update</th>
+                        <th scope="col" class="smallColum text-center" >Complete</th>
+                        <th scope="col" class="smallColum text-center" >Delete</th>
+                    </tr>
+                </thead>
+        <tbody class="body">
+            
+        </tbody>
+    </table>
+        </div>
+    </div>
+    
+</body>
+<script>
+    let html=document.documentElement
+    let change=document.querySelector(".change")
+    let input=document.querySelector(".text")
+    let add=document.querySelector(".add")
+    let body=document.querySelector(".body")
+    let image1=document.querySelector(".image1")
+    let image2=document.querySelector(".image2")
+    let arr=JSON.parse(localStorage.getItem("data2"))||[];
+    let index;
+    add.addEventListener("click",addItem)
+    change.addEventListener("click",changeMood)
+    console.log(arr);
+    displayItem();
+    function changeMood() {
+        html.classList.toggle("dark")
+        image1.classList.toggle("d-none")
+        image2.classList.toggle("d-none")
+    }
+    function addItem() {
+        if (input.value.trim()) {
+            if (add.innerText==="Update") {
+                arr[index].text=input.value;
+                add.innerText="ADD"
+            }
+            else{
+                let obj3={
+                text:input.value,
+                complete:false
+                }
+                arr.push(obj3);
+            }
+            
+            localStorage.setItem("data2",JSON.stringify(arr))
+            console.log(arr);
+            displayItem();
+            input.value=""
+        }
+        
+    }
+    function displayItem() {
+        body.innerHTML=""
+        for (let index = 0; index < arr.length; index++) {
+            body.innerHTML+=`
+            <tr>
+            <td scope="col" style="text-decoration:${arr[index].complete? "line-through" :"none"} ;">${arr[index].text}</td>
+            <td scope="col" class="text-center">
+                <button onclick="updateItem(${index})" ">
+                <i class="bi bi-pencil" style="color:black;"></i>
+                </button>
+  </td>
+
+            <td scope="col" class="text-center">
+                <button onclick="completeItem(${index})" class="p-2  complete " >
+                    <i class="bi bi-circle" style="color:black; display: ${arr[index].complete?"none":"block"};"></i>
+                    <i class="bi bi-check2-circle text-success" style=" display:${arr[index].complete? "block" : "none"};"></i>
+                    </button>
+                </td>
+                <td scope="col" class="text-center"><button onclick="deleteItem(${index})" class=" delete" ><i class="bi bi-x-circle text-danger "></i></button></td>
+            </tr>
+            `
+        }
+    }
+    function completeItem (i) {
+        arr[i].complete=!arr[i].complete
+        displayItem();
+        localStorage.setItem("data2",JSON.stringify(arr))
+        if (arr[i].complete) {
+            alert("اشطر كتكوت💙")
+            
+        } 
+    }
+    function deleteItem(i) {
+        
+        
+            if (confirm("Are You Sure")) {
+                
+                arr.splice(i,1)
+                displayItem();
+                localStorage.setItem("data2",JSON.stringify(arr))
+                console.log(arr);
+                alert("Deleted Sucessfully")
+            }
+            else {
+                alert("Deleted Failed")
+            }
+        
+    }
+    function updateItem(i) {
+        index=i;
+        input.value=arr[i].text;
+        add.innerText="Update"
+    }
+</script>
+</html>

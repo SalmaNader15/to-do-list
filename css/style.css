@@ -1,0 +1,60 @@
+
+    :root{
+        --bg:white;
+        --text:black;
+    }
+    .dark{
+        --bg:black;
+        --text:white;
+        
+    }
+    body{
+        background-color: var(--bg);
+        color: var(--text);
+    }
+    .image1,.image2,.image3{
+        width:  40px;
+        height: 40px;
+        margin-top: 7px;
+        
+        
+    }
+    input::placeholder{
+        color: black;
+    }
+    button{
+        color: white;
+        border: none;
+        
+    }
+    td {
+  word-wrap: break-word;
+  white-space: normal;
+}
+.colum{
+    width: 70%;
+}
+.smallColum{
+    width: 10%;
+}
+ @media (max-width: 576px) {
+            .add {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            table {
+        font-size: 14px;
+    }
+    
+    td, th {
+        padding: 6px;
+        font-size: 12px;
+    }
+    i{
+        font-size: 8px;
+    }
+    
+        }
+.table-responsive {
+    overflow-x: auto;
+}
